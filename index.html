@@ -29,42 +29,83 @@ li b{color:var(--ac)}
 .x{font-size:24px;margin-top:16px}
 .nt{font-size:24px;margin-top:14px;padding:12px;border-radius:12px;background:var(--card);border:2px solid var(--ac)}
 .mu{color:var(--mu);font-size:20px;text-align:center;padding:20px}
+
+.bar{background:var(--card);border:2px solid var(--bd);border-left:10px solid var(--ac);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.bar h1{font-size:42px;margin:0}
+.meta{font-size:24px;margin-top:10px;line-height:1.25}
+.k{display:block;color:var(--ac);font-weight:800;font-size:15px;letter-spacing:.05em;text-transform:uppercase}
+.nt{margin-top:12px;font-size:24px}
+h2{font-size:18px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin:6px 0}
+.lk,.add,.ed,.sv,.cn,.dl{width:100%;padding:16px;border-radius:14px;font-size:20px;font-weight:700;margin-top:14px;border:2px solid var(--bd);background:var(--card);color:var(--mu);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.lk.u{border-color:var(--ac);color:var(--ac)}
+.add,.sv{background:var(--ac);color:#fff;border-color:var(--ac)}
+.dl{color:#b91c1c;border-color:#b91c1c}
+label{display:block;font-weight:700;margin:14px 0 4px;font-size:18px}
+textarea{width:100%;padding:12px;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:20px/1.3 system-ui,sans-serif;min-height:150px}
+.bs{display:flex;flex-wrap:wrap;gap:8px}
+.bs label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500;border:2px solid var(--bd);border-radius:99px;padding:8px 14px;background:var(--card)}
+.bs input{width:22px;height:22px;padding:0}
 </style></head><body>
 <div id="app"></div>
 <script>
-var R=[
+var D=[
 {n:"Amelia",g:"Shaker → vaso michelado / old fashion",b:["Mezcal"],i:["45 ml mezcal","90 ml jugo de guayaba","40 ml jugo de piña","10 ml jarabe","10 ml limón","1 rodaja de chile"],d:"Hoja de piña y una piña seca"},
 {n:"Julio César",g:"Old fashion",b:["Mezcal"],i:["5 hojas de albahaca","3 tiras de pepino","25 ml limón","30 ml jarabe","45 ml mezcal","60 ml jugo de piña"],nt:"El pepino va enrollado y se muele primero en el shaker."},
-{n:"Margarita old fashion",g:"Old fashion, escarchado con sal",b:["Tequila"],i:["45 ml tequila (José Cuervo blanco)","30 ml Controy","15 ml limón","15 ml jarabe"],d:"Limón deshidratado"},
+{n:"Margarita old fashion",g:"Old fashion, escarchado con sal",b:["Tequila"],i:["45 ml tequila (José Cuervo blanco)","30 ml Cointreau","15 ml limón","15 ml jarabe"],d:"Limón deshidratado"},
 {n:"Bravo",g:"Copa con hielo",b:["Espumoso"],i:["1 parte agua mineral","1 parte vino espumoso","60 ml St-Germain"],d:"Rodaja de limón amarillo"},
 {n:"Olú",g:"Copa con hielo",b:["Espumoso"],i:["1 parte agua mineral","2/3 parte vino espumoso","60 ml Aperol"],d:"Rodaja de naranja"},
 {n:"Kasuma",g:"Copa (shaker, molido)",b:["Ginebra","Espumoso"],i:["5 uvas verdes (molidas en el shaker)","45 ml ginebra (botella redonda roja)","15 ml limón","30 ml jarabe de neldo (botella negra de plástico)","Terminar con mineral y espumoso"],d:"Uva en rodajas"},
-{n:"Cosmopolitan",g:"Copa cónica",b:["Vodka"],i:["45 ml vodka","15 ml Controy","15 ml limón","45 ml jugo de arándano","Un poco de granadina"],d:"Naranja deshidratada"},
+{n:"Cosmopolitan",g:"Copa cónica",b:["Vodka"],i:["45 ml vodka","15 ml Cointreau","15 ml limón","45 ml jugo de arándano","Un poco de granadina"],d:"Naranja deshidratada"},
 {n:"Naked and Famous",g:"Copa César (triangular chica)",b:["Mezcal"],i:["25 ml mezcal","25 ml limón","25 ml Aperol","25 ml Chartreuse amarillo"]},
-{n:"Prometeo",g:"Vaso de corazón, escarchado de Tajín",b:["Mezcal","Tequila"],i:["20 ml mezcal","20 ml tequila","15 ml Controy","15 ml limón","20 ml jarabe","1 jalapeño","50 ml jarabe de durazno","0.1 Tajín","Rodajas de durazno (van en el shaker)"],d:"1 garnish"},
+{n:"Prometeo",g:"Vaso de corazón, escarchado de Tajín",b:["Mezcal","Tequila"],i:["20 ml mezcal","20 ml tequila","15 ml Cointreau","15 ml limón","20 ml jarabe","1 jalapeño","50 ml jarabe de durazno","0.1 Tajín","Rodajas de durazno (van en el shaker)"],d:"1 garnish"},
 {n:"Old Fashioned",g:"Old fashion, cubo de hielo",b:["Whisky"],i:["1 cda azúcar","2 splash Angostura","Pizca de mineral (mezclar)","2 oz Bulleit bourbon"],d:"Rodaja de naranja"},
 {n:"Bramble",g:"Old fashion",b:["Ginebra"],i:["45 ml ginebra","25 ml limón amarillo","20 ml jarabe","25 ml Chambord"],nt:"Moler la zarzamora al final y ponerla en el vaso."},
 {n:"Leveriee",g:"Copa (shakeado y molido)",b:["Whisky"],i:["45 ml jarabe","30 ml limón","45 ml whisky Black & White","3 zarzamoras","Terminar con agua mineral"],d:"2 hojas de menta",nt:"Va en copa, shakeado y molido hasta la zarzamora."},
 {n:"Negroni",g:"Old fashion (vaso grande de vidrio)",b:["Ginebra"],i:["30 ml Campari","30 ml vermut rojo","30 ml ginebra"],d:"Rodaja de naranja",nt:"Solo se mezcla, sin shaker."},
 {n:"Whisky Sour",g:"Old fashion",b:["Whisky"],i:["60 ml bourbon","30 ml limón","20 ml jarabe","1 clara de huevo","2 gotas de Angostura"],d:"Cereza, rodaja de naranja y gota de Angostura",nt:"Doble shakeo: uno con hielo y otro sin hielo al final."},
 {n:"Artemisa (sin alcohol)",g:"Shaker → vaso largo con diseño",b:["Sin alcohol"],i:["45 ml jugo de guayaba","3 zarzamoras","2 frambuesas","30 ml jarabe","15 ml limón"],d:"2 hojas de menta al final"},
-{n:"Mezcalita de jamaica",g:"Old fashion con hielo, escarchado de Tajín",b:["Mezcal"],i:["45 ml jamaica","45 ml mezcal","30 ml jarabe","10 ml limón"]}
+{n:"Mezcalita de jamaica",g:"Old fashion con hielo, escarchado de Tajín",b:["Mezcal"],i:["45 ml jamaica","45 ml mezcal","30 ml jarabe","10 ml limón"]},
+{n:"Moscow Mule",g:"Taza negra",b:["Vodka"],i:["45 ml vodka","15 ml jarabe de miel","15 ml jarabe de jengibre","15 ml limón","Terminar con cerveza de jengibre"],d:"Naranja",v:2},
+{n:"Carajillo",g:"Taza",b:["Otros"],i:["Café de grano","60 ml licor 43"],d:"3 granos de café",v:2},
+{n:"Honey Lemon",g:"Old fashion",b:["Sin alcohol"],i:["30 ml jarabe azul","30 ml limón","45 ml miel","90 ml agua mineral"],d:"Menta y zarzamora",v:2},
+{n:"JC",g:"Vaso largo con diseño",b:["Sin alcohol"],i:["45 ml crema de coco","3 oz agua natural","Terminar con café de olla"],d:"Coco",v:2},
+{n:"Cherry Spritz",g:"Copa con hielo",b:["Vodka","Espumoso"],i:["40 ml vodka","40 ml jugo de cerezas","Agua mineral","Espumoso"],d:"4 cerezas y menta",v:2}
 ];
-R.sort(function(a,b){return a.n.localeCompare(b.n,"es")});
-var app=document.getElementById("app"),q="",f="Todos";
-var bases=["Todos","Mezcal","Tequila","Ginebra","Whisky","Vodka","Espumoso","Sin alcohol"];
-function bold(x){return x.replace(/^([\d\/.,]+(\s?(ml|oz|cda|splash|partes?))?)/,"<b>$1</b>")}
-function home(){
-app.innerHTML='<input id="s" placeholder="Buscar bebida…" value="'+q+'"><div class="row">'+bases.map(function(b){return '<button class="chip'+(b==f?' on':'')+'" data-b="'+b+'">'+b+'</button>'}).join('')+'</div><div class="grid" id="l"></div>';
+var _def=D;try{var _s=JSON.parse(localStorage.getItem("rec_v1"));if(Array.isArray(_s)&&_s.length){var _v=+localStorage.getItem("rec_ver")||1;_def.forEach(function(r){if(r.v>_v&&!_s.some(function(x){return x.n==r.n}))_s.push(r)});D=_s;localStorage.setItem("rec_ver","2");localStorage.setItem("rec_v1",JSON.stringify(D))}}catch(e){}
+function save(){try{localStorage.setItem("rec_v1",JSON.stringify(D));localStorage.setItem("rec_ver","2")}catch(e){}}
+var app=document.getElementById("app"),q="",f="Todos",unl=false,tm=null,view="home",hold=null;
+var bases=["Todos","Mezcal","Tequila","Ginebra","Whisky","Vodka","Espumoso","Sin alcohol","Otros"];
+function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function bold(x){return esc(x).replace(/^([\d\/.,]+(\s?(ml|oz|cda|splash|partes?))?)/,"<b>$1</b>")}
+function order(){return D.map(function(r,k){return k}).sort(function(a,b){return D[a].n.localeCompare(D[b].n,"es")})}
+function setLock(v){unl=v;clearTimeout(tm);if(v)tm=setTimeout(function(){unl=false;if(view=="home")home()},180000)}
+function home(){view="home";
+app.innerHTML='<input id="s" placeholder="Buscar bebida…" value="'+esc(q)+'"><div class="row">'+bases.map(function(b){return '<button class="chip'+(b==f?' on':'')+'" data-b="'+b+'">'+b+'</button>'}).join('')+'</div><div class="grid" id="l"></div>'+(unl?'<button class="add" id="ad">+ Nueva bebida</button><button class="lk u" id="lk">🔓 Edición activa · toca para bloquear</button>':'<button class="lk" id="lk">🔒 Mantén presionado 2 seg para editar</button>');
 document.getElementById("s").oninput=function(e){q=e.target.value;fill()};
-app.querySelectorAll("[data-b]").forEach(function(c){c.onclick=function(){f=c.dataset.b;home()}});fill();}
+app.querySelectorAll("[data-b]").forEach(function(c){c.onclick=function(){f=c.dataset.b;home()}});
+var lk=document.getElementById("lk");lk.oncontextmenu=function(){return false};
+if(unl){lk.onclick=function(){setLock(false);home()};document.getElementById("ad").onclick=function(){form(-1)}}
+else{var st=function(){clearTimeout(hold);hold=setTimeout(function(){setLock(true);home()},2000)},en=function(){clearTimeout(hold)};lk.onpointerdown=st;lk.onpointerup=en;lk.onpointerleave=en;lk.onpointercancel=en}
+fill();window.scrollTo(0,0)}
 function fill(){var t=q.toLowerCase(),o="";
-R.forEach(function(r,k){if(f!="Todos"&&r.b.indexOf(f)<0)return;if(t&&(r.n+r.i.join(" ")).toLowerCase().indexOf(t)<0)return;o+='<button class="d" data-k="'+k+'">'+r.n+'</button>'});
+order().forEach(function(k){var r=D[k];if(f!="Todos"&&(r.b||[]).indexOf(f)<0)return;if(t&&(r.n+r.i.join(" ")).toLowerCase().indexOf(t)<0)return;o+='<button class="d" data-k="'+k+'">'+esc(r.n)+'</button>'});
 var l=document.getElementById("l");l.innerHTML=o||'<div class="mu">Sin resultados</div>';
-l.querySelectorAll("[data-k]").forEach(function(c){c.onclick=function(){detail(+c.dataset.k)}});}
-function detail(k){var r=R[k];
-app.innerHTML='<button class="back" id="bk">← Volver</button><h1>'+r.n+'</h1><div class="g">'+r.g+'</div><ul>'+r.i.map(function(x){return '<li>'+bold(x)+'</li>'}).join('')+'</ul>'+(r.d?'<div class="x"><b>Decora:</b> '+r.d+'</div>':'')+(r.nt?'<div class="nt">'+r.nt+'</div>':'');
-window.scrollTo(0,0);document.getElementById("bk").onclick=home;}
+l.querySelectorAll("[data-k]").forEach(function(c){c.onclick=function(){detail(+c.dataset.k)}})}
+function detail(k){view="detail";var r=D[k];
+app.innerHTML='<button class="back" id="bk">← Volver</button><div class="bar"><h1>'+esc(r.n)+'</h1>'+(r.g?'<div class="meta"><span class="k">Vaso</span>'+esc(r.g)+'</div>':'')+(r.d?'<div class="meta"><span class="k">Decora</span>'+esc(r.d)+'</div>':'')+(r.nt?'<div class="nt"><span class="k">Ojo</span>'+esc(r.nt)+'</div>':'')+'</div><h2>Ingredientes</h2><ul>'+r.i.map(function(x){return '<li>'+bold(x)+'</li>'}).join('')+'</ul>'+(unl?'<button class="ed" id="ed">✏️ Editar esta bebida</button>':'');
+window.scrollTo(0,0);document.getElementById("bk").onclick=home;
+if(unl)document.getElementById("ed").onclick=function(){if(unl)form(k);else home()}}
+function arm(b,txt,fn){var o=b.textContent;b.onclick=function(){if(b.dataset.a){fn();return}b.dataset.a=1;b.textContent=txt;setTimeout(function(){if(b.isConnected){delete b.dataset.a;b.textContent=o}},4000)}}
+function form(k){view="form";var r=k>=0?D[k]:{n:"",g:"",d:"",nt:"",i:[],b:[]};
+app.innerHTML='<h1>'+(k>=0?'Editar bebida':'Nueva bebida')+'</h1><label>Nombre</label><input id="fn" value="'+esc(r.n)+'"><label>Vaso</label><input id="fg" value="'+esc(r.g)+'"><label>Decoración</label><input id="fd" value="'+esc(r.d)+'"><label>Nota importante (opcional)</label><input id="ft" value="'+esc(r.nt)+'"><label>Ingredientes (uno por renglón)</label><textarea id="fi">'+esc(r.i.join("\n"))+'</textarea><label>Base (para los filtros)</label><div class="bs">'+bases.slice(1).map(function(b){return '<label><input type="checkbox" value="'+b+'"'+((r.b||[]).indexOf(b)>=0?' checked':'')+'>'+b+'</label>'}).join('')+'</div><button class="sv" id="sv">Guardar</button><button class="cn" id="cn">Cancelar</button>'+(k>=0?'<button class="dl" id="dl">Eliminar bebida</button>':'');
+window.scrollTo(0,0);
+document.getElementById("cn").onclick=function(){k>=0?detail(k):home()};
+arm(document.getElementById("sv"),"¿Seguro? Toca otra vez para guardar",function(){
+var n=document.getElementById("fn").value.trim(),i=document.getElementById("fi").value.split("\n").map(function(x){return x.trim()}).filter(Boolean);
+if(!n||!i.length){var b=document.getElementById("sv");b.textContent="Falta el nombre o los ingredientes";return}
+var it={n:n,g:document.getElementById("fg").value.trim(),d:document.getElementById("fd").value.trim(),nt:document.getElementById("ft").value.trim(),i:i,b:[].slice.call(app.querySelectorAll(".bs input:checked")).map(function(c){return c.value})};
+if(k>=0)D[k]=it;else{D.push(it);k=D.length-1}save();detail(k)});
+if(k>=0)arm(document.getElementById("dl"),"¿Seguro? Toca otra vez para ELIMINAR",function(){D.splice(k,1);save();home()})}
 home();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script></body></html>
